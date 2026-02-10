@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Запрос</title>
+</head>
+
+<body>
+    <script>
+        async function sendRequest() {
+            try {
+                const response = await fetch('https://budget-checker-y0ei.onrender.com/ping');
+                const data = await response.text();
+                console.log('Ответ получен:', data);
+                console.log('Время:', new Date().toLocaleTimeString());
+            } catch (error) {
+                console.log(`Ошибка: ${error.message}`);
+            }
+        }
+
+        sendRequest();
+
+        setInterval(sendRequest, 10 * 60 * 1000);
+
+    </script>
+</body>
+
+</html>
